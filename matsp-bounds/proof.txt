@@ -1,0 +1,185 @@
+WHY THE BOUNDS HOLD
+
+This text goes from the rules of the site to the final numbers, step by step.
+The rules are those of the problem definition (PDF) and of the format page on
+www.schedulingbenchmarks.org/matsp, read on 22 December 2026.
+
+The proof is computer-assisted. The argument below can be followed by hand. The
+sums are done by check.py, with whole numbers only.
+
+
+1. WORDS
+
+- The horizon has n = 96 * h intervals of 15 minutes, h is the number of days.
+  Interval 0 is 06:00-06:15 on the first day.
+- d[i][a] is the demand in interval i for task a. In all 64 instances the
+  minimum cover equals the maximum cover, so there is only one demand. Both
+  programs check this.
+- N[i][a] is the number of workers on task a in interval i in a given roster.
+- y[i][a] = N[i][a] - d[i][a] is the spare staff. The minimum cover is a hard
+  rule, so y >= 0.
+- The cost of a roster is the sum of y[i][a]^2 over all cells (i, a).
+- T is the total work of the roster, in intervals. W is the sum of all demands.
+
+
+2. WHICH RULES ARE USED
+
+Used:
+  (a) A shift starts at 06:00-10:00, 14:00-18:00, 20:00-23:45 or 00:00.
+  (b) A shift ends inside the horizon.
+  (c) A shift lasts 24 to 40 intervals (6 to 10 hours).
+  (d) A worker has exactly one task in every interval of the shift, none outside.
+  (e) A worker stays on a task for at least 4 intervals (1 hour).
+  (f) The minimum cover holds.
+  (g) Every worker reaches his minimum minutes. Only the sum over all workers
+      is used.
+
+Not used: one shift per day, 14 hours of rest, at most five days in a row, the
+maximum minutes, and which worker has which shift. Leaving out a rule only adds
+rosters, and the smallest cost over more rosters is not higher. So a lower bound
+for the larger set is also a lower bound for the legal rosters.
+
+
+3. THE PRICE INEQUALITY
+
+A price file holds whole numbers m[i][a] and g over a fixed scale D = 10^8.
+m[i][a] / D is the price of one worker in one cell. g / D is the price of one
+interval of work. g is never negative.
+
+The value of a shift is the sum of m over its cells. The prices are called fair
+if every legal shift of length l has a value of at least g * l.
+
+Step A. Add up the values of all shifts of a roster. Every shift adds 1 to N in
+each of its cells, so the total is the sum of m[i][a] * N[i][a]. The lengths add
+up to T. So fair prices give
+
+    sum of m*N  >=  g * T.                                               (1)
+
+Step B. Take one cell. For every whole number N >= d
+
+    D * (N - d)^2 - m*N  >=  c(m, d),
+
+where c(m, d) is the smallest value of the left side over all whole N >= d.
+Add this up over all cells and write base for the sum of all c(m, d):
+
+    D * cost  >=  base + sum of m*N.                                     (2)
+
+Step C. (1) and (2) together: every legal roster with total work T has
+
+    D * cost  >=  base + g * T.                                          (3)
+
+The prices may be any numbers. Bad prices give a weak bound, never a wrong one.
+So it does not matter how the prices were found.
+
+
+4. THE LEAST TOTAL WORK
+
+A worker who needs at least b minutes works at least b / 15 intervals, rounded
+up, because shifts consist of whole intervals. Let B be the sum of these numbers
+over all workers. Then T >= B.
+
+
+5. ROUNDING
+
+- The cost is a whole number, so the bound can be rounded up.
+- y^2 - y = y * (y - 1) is even for every whole y. So the cost is odd exactly if
+  the sum of all y is odd.
+- The sum of all y is T - W. So the cost is odd exactly if T - W is odd.
+
+T is not fixed, so both cases are looked at:
+
+- T = B, B+2, B+4, ...  Then D * cost >= base + g*B, and the cost is odd exactly
+  if B - W is odd. Let R0 be the smallest whole number that fits both.
+- T = B+1, B+3, ...  Then D * cost >= base + g*(B+1), and the cost is odd exactly
+  if B + 1 - W is odd. Let R1 be the smallest whole number that fits both.
+
+Every legal roster belongs to one of the two cases. The bound is the smaller one
+of R0 and R1. Rosters with more work than the least are therefore covered.
+
+
+6. ONE QUESTION FOR INSTANCE 57
+
+63 instances need nothing more. For instance 57 the rosters are split in two.
+
+Let X be the number of workers who are at work in interval 466, that is
+02:30-02:45 on the sixth calendar day. Every roster has X <= 18 or X >= 19.
+Each half has prices of its own. The smaller one of the two bounds holds for all.
+
+In each half there is one more price p. A shift that covers interval 466 also
+pays p. Fair now means: value + p >= g * l for the shifts that cover interval
+466, and value >= g * l for all others. Added up over the roster:
+
+    sum of m*N + p*X  >=  g * T,   so   D * cost  >=  base + g*T - p*X.
+
+- Half X <= 18: p*X is at most the larger one of 0 and 18*p.
+- Half X >= 19: the price p is negative, so p*X is at most 19*p.
+
+This largest value of p*X is taken off. Everything else stays as above.
+
+
+7. HOW THE PROGRAMS CHECK THIS
+
+That the prices are fair. The programs look for the legal shift with the
+smallest value of m - g over its intervals. All starts, all lengths and all ways
+to split a shift into tasks are covered:
+
+- first_way.py: the cheapest way to fill the first l intervals so that the last
+  run is on task a is either the cheapest one for l - 1 intervals plus one more
+  interval on a, or the cheapest way to fill l - 4 intervals plus 4 intervals
+  on a.
+- second_way.py: it goes through the shift interval by interval and keeps the
+  cheapest value for every task and every time on this task (1, 2, 3, or 4 and
+  more intervals). Only after 4 intervals the task or the shift may end.
+
+If the smallest value is below 0, the prices are not fair and are refused.
+
+The smallest value in a cell. One more spare worker changes the left side of
+step B by D * (2*y + 1) - m. This grows with y. first_way.py stops when it is no
+longer negative. second_way.py tries every y up to m / D; beyond that a spare
+worker costs more than he can bring.
+
+first_way.py reads the text files, second_way.py reads the XML files and takes
+the start windows and the shortest and longest times from them. The two programs
+share no code.
+
+
+8. WHERE THE PRICES COME FROM
+
+A linear program proposed them. For every start window of every day it counts the
+shifts that start and end at each time, the task runs that start and end at each
+time, and the workers in each cell. Every legal roster gives a point of this
+program with a cost that is not above the true cost. The solver HiGHS solved it.
+The dual values of the cover rows and of the total work are the prices. They were
+rounded to multiples of 1 / D, and corrected where a shift was then too cheap.
+
+The proof does not need this section.
+
+
+9. WORDS AND FORMULAS OF THE DEFINITION
+
+The definition gives the rules in words and in formulas. In three places the
+formulas, read letter by letter, do not say the same as the words. We used the
+words. They agree with the format page.
+
+- Constraint 1: the formulas do not link the length of a shift to a start time.
+  The words say that each shift has one start time and one length.
+- Constraint 6: the index starts at i = 0, so a run of less than one hour that
+  begins in the very first interval is not seen. The words say that every task
+  lasts at least one hour.
+- Constraint 7: for day d the formula covers the intervals from 06:00 to 06:00
+  and looks at the shifts of days d - 1 and d. It misses the first six hours of
+  a shift that starts at 00:00 on day d + 1. The words say that tasks can only
+  be assigned between the start and the end of a shift.
+
+
+10. WHAT THIS PROOF DOES NOT SAY
+
+- It does not show that rosters with the best known costs exist. We have not seen
+  these rosters. The site says that it verifies all solutions before it reports
+  them. If the costs are right, they are optimal, because no legal roster can
+  cost less than the bound.
+- It is about rosters that keep every rule. In the XML files a broken rule only
+  costs a large number of points. Rosters that break a rule and pay for it are
+  not covered.
+- We did not run the verifier of the site.
+- Nobody outside has reviewed this proof yet.
