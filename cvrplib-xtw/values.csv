@@ -1,0 +1,4 @@
+instance,our_routes,our_distance,listed_routes,listed_distance,listed_by,listed_on,table_read_utc,difference,difference_percent,developed_from,routes_unchanged,sha256
+XTW-n701,25,60077,25,60090,Leon Lan and Niels Wouda (Applied Routing),2026-12-21,2026-12-23T23:26Z,-13,-0.022,the listed plan,15 of 25,46cb357744a4c9a8fc960130188cf432a887f7ba28cf20051af782a7d85d55ef
+XTW-n766,54,123847,54,123864,"Nam Dũng Hoang and Tuan Le (Optima Lab, Vietnam)",2026-12-21,2026-12-23T23:26Z,-17,-0.014,the listed plan,34 of 54,6afcd7506d0e7176a7b4252961ccca9bb0a4d22178de4a479d08f67281c8b14f
+XTW-n979,85,208858,85,208898,Akribia Team,2026-12-22,2026-12-23T23:26Z,-40,-0.019,the listed plan,59 of 85,839412b6f0b251d4f88606854547f3cd4c2124a95b37462e102690d409d70395

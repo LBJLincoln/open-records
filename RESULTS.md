@@ -1,14 +1,15 @@
 # Results
 
-Every value is in [results.csv](results.csv): the listed value with its holder, date, source link and time of reading, our value, the difference, how it was found, which programs checked it, and the file. The results for ihtp, minlplib, sorting-networks and matsp-bounds were sent to their keepers on 24 December 2026, those for mamut-lera2026 not yet; nothing is confirmed so far.
+Every value is in [results.csv](results.csv): the listed value with its holder, date, source link and time of reading, our value, the difference, how it was found, which programs checked it, and the file. On 24 December 2026 the keepers confirmed and listed the 55 plans of ihtp, the three of cvrplib-xtw and the network of sorting-networks. By 18:08 UTC the same day others had improved 34 of the 55 and XTW-n766 again; 21 plans of ihtp, two of cvrplib-xtw and the network stood as the best known. The results for minlplib and matsp-bounds are sent and not yet confirmed, those for mamut-lera2026 not yet sent.
 
 | Collection | Table, read on 23 December 2026 (UTC) | Values | Gain: smallest, median, largest | How found |
 |---|---|---:|---|---|
 | mamut-lera2026 | [ANR-MAMUT/MAMUT-routing-Lera2026](https://github.com/ANR-MAMUT/MAMUT-routing-Lera2026), commit 9a212cd, 23:22 | 951 | 0.005 %, 2.9 %, 21.1 % | all improved from listed solutions |
 | minlplib | [MINLPLib](https://www.minlplib.org/instances.html), state a3162f89, 23:21 | 58 | 0.0002 %, 0.6 %, 91 % | 12 own, 22 improved from listed points, 16 the same finds carried over to a sister form (another formulation of the same problem), 8 points of others carried over in this way |
 | ihtp | [IHTP upper bounds](https://ihtc2024.github.io/ihtp/index.html), 23:21 | 55 | 0.01 %, 0.2 %, 1.4 % | all improved from published plans |
+| cvrplib-xtw | [CVRPLIB, set XTW](https://galgos.inf.puc-rio.br/cvrplib/en/vrptw/instances), 23:26 | 3 | 0.014 %, 0.019 %, 0.022 % | all improved from listed plans |
 | sorting-networks | [list by Bert Dobbelaere](https://bertdobbelaere.github.io/sorting_networks_extended.html), 23:21 | 1 | one layer or one comparator | improved from a listed network |
-| **Solutions** | | **1,065** | | |
+| **Solutions** | | **1,068** | | |
 | matsp-bounds | [multi-activity shift scheduling](https://www.schedulingbenchmarks.org/matsp/), 23:27 | 64 | 0.02 %, 0.08 %, 0.3 % | own proofs; each bound equals the listed cost |
 
 Not in these numbers: 18 first points for MINLPLib problems without a listed one ([first-points.csv](minlplib/first-points.csv)).
