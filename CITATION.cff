@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this collection, and the authors of the instances and of the listed solutions that a result builds on (see the README of its folder)."
+title: "Open Records: better solutions for public tables of planning and optimisation problems"
+type: dataset
+authors:
+  - name: "Daliesk"
+version: "2026-12-24"
+date-released: 2026-12-24
+url: "https://github.com/LBJLincoln/open-records"
+repository-code: "https://github.com/LBJLincoln/open-records"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - combinatorial optimisation
+  - benchmark
+  - best known solutions
+  - vehicle routing
+  - hospital scheduling
+  - MINLP
