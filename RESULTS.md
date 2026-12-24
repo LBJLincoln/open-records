@@ -1,6 +1,6 @@
 # Results
 
-Every value is in [results.csv](results.csv): the listed value with its holder, date, source link and time of reading, our value, the difference, how it was found, which programs checked it, and the file. State of all rows: not sent, not confirmed.
+Every value is in [results.csv](results.csv): the listed value with its holder, date, source link and time of reading, our value, the difference, how it was found, which programs checked it, and the file. The results for ihtp, minlplib, sorting-networks and matsp-bounds were sent to their keepers on 24 December 2026, those for mamut-lera2026 not yet; nothing is confirmed so far.
 
 | Collection | Table, read on 23 December 2026 (UTC) | Values | Gain: smallest, median, largest | How found |
 |---|---|---:|---|---|
