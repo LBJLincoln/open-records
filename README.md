@@ -11,7 +11,7 @@ Many research groups keep public tables with the best known solutions of their b
 | [sorting-networks](sorting-networks) | sorting network for 50 inputs | 1 | one layer | a listed network |
 | [matsp-bounds](matsp-bounds) | shift scheduling, lower bounds | 64 of 64 open | 0.3 % | own proofs |
 
-**Confirmed so far: 59.** On 24 December 2026 the keepers of three tables checked and listed the results of ihtp, cvrplib-xtw and sorting-networks. By that evening others had improved 35 of the 59 again; 24 stood as the best known.
+**Confirmed so far: 59.** On 24 December 2026 the keepers of three tables checked and listed the results of ihtp, cvrplib-xtw and sorting-networks. By 18:08 UTC the same day others had improved 35 of the 59 again; 24 stood as the best known.
 
 Every value with its source and time of reading: [RESULTS.md](RESULTS.md) and [results.csv](results.csv).
 
