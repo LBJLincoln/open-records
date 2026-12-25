@@ -13,6 +13,8 @@ Many research groups keep public tables with the best known solutions of their b
 
 **Confirmed so far: 59.** On 24 December 2026 the keepers of three tables checked and listed the results of ihtp, cvrplib-xtw and sorting-networks. By 18:08 UTC the same day others had improved 35 of the 59 again; 24 stood as the best known.
 
+**Listed, not verified by the keeper: 64.** Our lower bounds for shift scheduling stand on [schedulingbenchmarks.org](https://www.schedulingbenchmarks.org/matsp/) since the same day. With them, none of the 225 multi-activity instances there is open any more. That page does not verify bounds; the proof and two programs are in [matsp-bounds](matsp-bounds), and we would be glad if somebody checked them.
+
 Every value with its source and time of reading: [RESULTS.md](RESULTS.md) and [results.csv](results.csv).
 
 **Check everything** (needs python3, git and g++):

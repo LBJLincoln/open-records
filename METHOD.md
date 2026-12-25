@@ -35,4 +35,4 @@ We also spoiled files on purpose (a customer left out, a route driven backwards,
 
 ## What this does not show
 
-Three keepers have confirmed 59 results so far; the others are not confirmed. Except for the bounds, nothing here is proven to be the best possible. Many gains are small, and tables like these change every week. Better than a table is also not the same as better than the literature; where we know better published values, the folder says so.
+Three keepers have confirmed 59 results so far, and a fourth has listed our 64 bounds without verifying them; the others are not confirmed. Except for the bounds, nothing here is proven to be the best possible. Many gains are small, and tables like these change every week. Better than a table is also not the same as better than the literature; where we know better published values, the folder says so.

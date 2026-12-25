@@ -1,6 +1,6 @@
 # Results
 
-Every value is in [results.csv](results.csv): the listed value with its holder, date, source link and time of reading, our value, the difference, how it was found, which programs checked it, and the file. On 24 December 2026 the keepers confirmed and listed the 55 plans of ihtp, the three of cvrplib-xtw and the network of sorting-networks. By 18:08 UTC the same day others had improved 34 of the 55 and XTW-n766 again; 21 plans of ihtp, two of cvrplib-xtw and the network stood as the best known. The results for mamut-lera2026, minlplib and matsp-bounds are sent and not yet confirmed.
+Every value is in [results.csv](results.csv): the listed value with its holder, date, source link and time of reading, our value, the difference, how it was found, which programs checked it, and the file. On 24 December 2026 the keepers confirmed and listed the 55 plans of ihtp, the three of cvrplib-xtw and the network of sorting-networks. By 18:08 UTC the same day others had improved 34 of the 55 and XTW-n766 again; 21 plans of ihtp, two of cvrplib-xtw and the network stood as the best known. The 64 bounds of matsp-bounds are listed too; their keeper does not verify bounds. The results for mamut-lera2026 and minlplib are sent and not yet confirmed.
 
 | Collection | Table, read on 23 December 2026 (UTC) | Values | Gain: smallest, median, largest | How found |
 |---|---|---:|---|---|
