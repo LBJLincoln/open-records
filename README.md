@@ -15,6 +15,8 @@ Many research groups keep public tables with the best known solutions of their b
 
 **Listed, not verified by the keeper: 64.** Our lower bounds for shift scheduling stand on [schedulingbenchmarks.org](https://www.schedulingbenchmarks.org/matsp/) since the same day. With them, the page shows a bound equal to the best known cost for all 225 multi-activity instances. That page does not verify bounds; the proof and two programs are in [matsp-bounds](matsp-bounds), and we would be glad if somebody checked them.
 
+**Second round, 25 December: 11 more hospital plans** that are better than the values listed that evening: [ihtp-2](ihtp-2). They are sent to the keeper and not confirmed.
+
 Every value with its source and time of reading: [RESULTS.md](RESULTS.md) and [results.csv](results.csv).
 
 **Check everything** (needs python3, git and g++):
